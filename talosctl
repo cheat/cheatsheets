@@ -1,0 +1,138 @@
+---
+syntax: bash
+tags: [ kubernetes, talos, cluster ]
+---
+# To generate a secrets bundle for a new cluster:
+talosctl gen secrets -o secrets.yaml
+
+# To generate machine configs and a talosconfig from a secrets bundle:
+talosctl gen config <cluster-name> https://<endpoint>:6443 --with-secrets secrets.yaml -o <dir>
+
+# To generate machine configs with a patch applied to all nodes:
+talosctl gen config <cluster-name> https://<endpoint>:6443 --config-patch @<patch.yaml>
+
+# To validate a machine config for bare metal:
+talosctl validate --config <controlplane.yaml> --mode metal
+
+# To apply a config to a node in maintenance mode (first boot):
+talosctl apply-config --insecure -n <node> -f <controlplane.yaml>
+
+# To bootstrap etcd on the first control plane node (run once per cluster):
+talosctl bootstrap -n <node>
+
+# To fetch the admin kubeconfig and merge it into ~/.kube/config:
+talosctl kubeconfig -n <node>
+
+# To set endpoints and default nodes for the current context:
+talosctl config endpoint <ip>...
+talosctl config node <ip>...
+
+# To list contexts and switch to another one:
+talosctl config contexts
+talosctl config context <name>
+
+# To merge another talosconfig into the default one:
+talosctl config merge <talosconfig>
+
+# To check cluster health:
+talosctl health -n <node>
+
+# To open the live dashboard of a node:
+talosctl dashboard -n <node>
+
+# To show the status of all services on a node:
+talosctl services -n <node>
+
+# To restart a service:
+talosctl service <service> restart -n <node>
+
+# To follow the logs of a service:
+talosctl logs <service> -f -n <node>
+
+# To follow the logs of a Kubernetes container:
+talosctl logs -k <container-id> -f -n <node>
+
+# To show kernel logs:
+talosctl dmesg -n <node>
+
+# To list resource types, then get resources of one type:
+talosctl get rd -n <node>
+talosctl get <type> -n <node>
+
+# To show disks, IP addresses and installed extensions:
+talosctl get disks -n <node>
+talosctl get addresses -n <node>
+talosctl get extensions -n <node>
+
+# To show the running machine config:
+talosctl get machineconfig -n <node> -o yaml
+
+# To edit the machine config in $EDITOR:
+talosctl edit machineconfig -n <node>
+
+# To apply a config patch without rebooting:
+talosctl patch machineconfig -n <node> --mode=no-reboot -p @<patch.yaml>
+
+# To preview a config change without applying it:
+talosctl patch machineconfig -n <node> --dry-run -p @<patch.yaml>
+
+# To try a config change and roll it back after a timeout:
+talosctl apply-config -n <node> -f <config.yaml> --mode=try --timeout 2m
+
+# To patch a machine config file locally:
+talosctl machineconfig patch <worker.yaml> -p @<patch.yaml> -o <patched.yaml>
+
+# To list etcd members and show their status:
+talosctl etcd members -n <node>
+talosctl etcd status -n <node>
+
+# To save an etcd snapshot:
+talosctl etcd snapshot <db.snapshot> -n <node>
+
+# To defragment the etcd database on a node (one node at a time):
+talosctl etcd defrag -n <node>
+
+# To remove a dead member from etcd:
+talosctl etcd remove-member <member-id> -n <node>
+
+# To upgrade Talos on a node:
+talosctl upgrade -n <node> --image ghcr.io/siderolabs/installer:<version>
+
+# To show the Kubernetes upgrade plan, then upgrade:
+talosctl upgrade-k8s -n <node> --to <version> --dry-run
+talosctl upgrade-k8s -n <node> --to <version>
+
+# To roll a node back to the previous Talos installation:
+talosctl rollback -n <node>
+
+# To reboot or shut down a node:
+talosctl reboot -n <node>
+talosctl shutdown -n <node>
+
+# To wipe a node and reboot it into maintenance mode:
+talosctl reset -n <node> --graceful --reboot
+
+# To wipe only the STATE and EPHEMERAL partitions:
+talosctl reset -n <node> --system-labels-to-wipe STATE --system-labels-to-wipe EPHEMERAL --reboot
+
+# To wipe a disk that is not used as a volume:
+talosctl wipe disk <device> -n <node>
+
+# To list files or read a file on a node:
+talosctl list <path> -n <node>
+talosctl read <file> -n <node>
+
+# To copy a file or directory from a node:
+talosctl copy <remote-path> <local-path> -n <node>
+
+# To list containers in the Kubernetes namespace:
+talosctl containers -k -n <node>
+
+# To list images in the Kubernetes namespace:
+talosctl image list --namespace cri -n <node>
+
+# To capture traffic on a node and read it with tcpdump:
+talosctl pcap -n <node> -i eth0 -o - | tcpdump -vvv -r -
+
+# To collect a support bundle for debugging:
+talosctl support -n <node>
