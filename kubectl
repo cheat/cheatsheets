@@ -1,17 +1,21 @@
+---
+syntax: bash
+tags: [ kubernetes, container, cluster ]
+---
 # To display list of all available commands:
 kubectl -h
 
 # To display an explanation of a specific command:
-kubectl command_name -h
+kubectl <command> -h
 
 # To display complete list of supported resources:
 kubectl api-resources
 
 # To display an explanation of a specific resource:
-kubectl explain resource_name
+kubectl explain <resource>
 
 # To display an explanation of a specific field of resource:
-kubectl explain resource_name.field_name
+kubectl explain <resource>.<field>
 
 # To display list of global command-line options:
 kubectl options
@@ -19,11 +23,139 @@ kubectl options
 # To set up `kubectl` autocomplete in bash (press Tab to use):
 source <(kubectl completion bash)
 
+# To list contexts and show the current one:
+kubectl config get-contexts
+kubectl config current-context
+
+# To switch context of a specific cluster:
+kubectl config use-context <context>
+
+# To set the default namespace for the current context:
+kubectl config set-context --current --namespace=<namespace>
+
 # To display all resources in all namespaces:
 kubectl get all -A
+
+# To list pods with node and IP information:
+kubectl get pods -o wide -n <namespace>
+
+# To list pods with a given label:
+kubectl get pods -l <key>=<value>
+
+# To list pods that are not running:
+kubectl get pods -A --field-selector=status.phase!=Running
+
+# To watch pods change state:
+kubectl get pods -w
+
+# To print a resource as YAML:
+kubectl get <resource> <name> -o yaml
+
+# To print a single field with JSONPath:
+kubectl get <resource> <name> -o jsonpath='{.status.phase}'
+
+# To print custom columns:
+kubectl get pods -o custom-columns=NAME:.metadata.name,NODE:.spec.nodeName
+
+# To show details and recent events of a resource:
+kubectl describe <resource> <name>
 
 # To order events by `creationTimestamp`:
 kubectl get events --sort-by='.metadata.creationTimestamp'
 
-# To switch context of a specific cluster:
-kubectl config use-context CONTEXT_NAME [options]
+# To show only warning events for a resource:
+kubectl events --for <resource>/<name> --types=Warning
+
+# To apply a manifest file or a directory:
+kubectl apply -f <path>
+
+# To apply a kustomization directory:
+kubectl apply -k <dir>
+
+# To show what `apply` would change without applying it:
+kubectl diff -f <path>
+
+# To delete resources defined in a manifest:
+kubectl delete -f <path>
+
+# To generate a manifest without creating anything:
+kubectl create deployment <name> --image=<image> --dry-run=client -o yaml
+
+# To create a secret from literal values:
+kubectl create secret generic <name> --from-literal=<key>=<value>
+
+# To decode a value of a secret:
+kubectl get secret <name> -o jsonpath='{.data.<key>}' | base64 -d
+
+# To edit a live resource in $EDITOR:
+kubectl edit <resource> <name>
+
+# To add a label or an annotation:
+kubectl label <resource> <name> <key>=<value>
+kubectl annotate <resource> <name> <key>=<value>
+
+# To scale a deployment:
+kubectl scale deployment <name> --replicas=<count>
+
+# To change the image of a container in a deployment:
+kubectl set image deployment/<name> <container>=<image>
+
+# To restart a deployment and watch the rollout:
+kubectl rollout restart deployment/<name>
+kubectl rollout status deployment/<name>
+
+# To show the rollout history and roll back to the previous revision:
+kubectl rollout history deployment/<name>
+kubectl rollout undo deployment/<name>
+
+# To wait until a pod is ready:
+kubectl wait --for=condition=Ready pod/<name> --timeout=120s
+
+# To follow the logs of a pod:
+kubectl logs -f <pod>
+
+# To show the logs of a specific container:
+kubectl logs <pod> -c <container>
+
+# To show the logs of the previous (crashed) container:
+kubectl logs <pod> --previous
+
+# To show the last hour of logs of all pods with a label:
+kubectl logs -l <key>=<value> --all-containers --since=1h
+
+# To open a shell in a running container:
+kubectl exec -it <pod> -- sh
+
+# To run a one-off pod and delete it on exit:
+kubectl run tmp --rm -it --image=busybox --restart=Never -- sh
+
+# To attach a debug container to a running pod:
+kubectl debug -it <pod> --image=busybox --target=<container>
+
+# To start a debug pod on a node (host filesystem in /host):
+kubectl debug node/<node> -it --image=busybox
+
+# To forward a local port to a service:
+kubectl port-forward svc/<name> <local-port>:<remote-port>
+
+# To copy a file from a pod:
+kubectl cp <namespace>/<pod>:<path> <local-path>
+
+# To show CPU and memory usage (needs metrics-server):
+kubectl top nodes
+kubectl top pods -A --sort-by=memory
+
+# To check whether you are allowed to do something:
+kubectl auth can-i <verb> <resource>
+
+# To list everything a service account is allowed to do:
+kubectl auth can-i --list --as=system:serviceaccount:<namespace>:<name>
+
+# To cordon a node and evict its pods before maintenance:
+kubectl drain <node> --ignore-daemonsets --delete-emptydir-data
+
+# To make a node schedulable again:
+kubectl uncordon <node>
+
+# To show the cluster's endpoints:
+kubectl cluster-info
