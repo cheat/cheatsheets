@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ pdf, documents ]
+---
+# List each font and whether it is embedded, subsetted and has a Unicode map:
+pdffonts report.pdf
+
+# Check only the fonts used on page two:
+pdffonts -f 2 -l 2 report.pdf

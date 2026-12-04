@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ pdf, documents ]
+---
+# Render the first page as preview.png at 120 dots per inch:
+pdftoppm -f 1 -l 1 -r 120 -png -singlefile report.pdf preview
+
+# Render page two as a JPEG, scaling the longer side to 640 pixels:
+pdftoppm -f 2 -l 2 -scale-to 640 -jpeg -singlefile report.pdf detail

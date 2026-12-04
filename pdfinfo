@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ pdf, documents ]
+---
+# Inspect document metadata, page count and file size:
+pdfinfo report.pdf
+
+# Show the page boxes for pages one and two:
+pdfinfo -f 1 -l 2 -box report.pdf
