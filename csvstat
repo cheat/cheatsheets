@@ -1,0 +1,12 @@
+---
+syntax: bash
+tags: [ csv, data ]
+---
+# Count data rows without counting the header:
+csvstat --count requests.csv
+
+# Count distinct owners:
+csvstat -c owner --unique requests.csv
+
+# Find the largest numeric duration:
+csvstat -c days --max requests.csv
