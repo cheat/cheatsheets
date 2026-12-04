@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ csv, data ]
+---
+# Inspect rows by name in a Python shell; enter next(reader)['owner'] at the prompt:
+csvpy --dict requests.csv
+
+# Explore the file as an agate table; enter table.column_names at the prompt:
+csvpy --agate requests.csv
