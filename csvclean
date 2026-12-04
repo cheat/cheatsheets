@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ csv, data ]
+---
+# Check row lengths; keep valid rows and send diagnostics to a separate file (csvkit 2.x returns a nonzero status on errors):
+csvclean --length-mismatch --omit-error-rows imports.csv > valid.csv 2> errors.csv
+
+# Pad short rows with empty cells instead of dropping them:
+csvclean --fill-short-rows imports.csv
