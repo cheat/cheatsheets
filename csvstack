@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ csv, data ]
+---
+# Stack files with the same headers into one output table:
+csvstack june.csv july.csv
+
+# Keep the reporting period as a new column, assigning labels in input order:
+csvstack -g June,July -n month june.csv july.csv
