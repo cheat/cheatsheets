@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ csv, data ]
+---
+# Convert CSV to a JSON array without turning zero-padded IDs into numbers:
+csvjson -I requests.csv
+
+# Write one JSON object per line for a streaming consumer:
+csvjson -I --stream requests.csv
