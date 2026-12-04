@@ -1,0 +1,12 @@
+---
+syntax: bash
+tags: [ csv, data ]
+---
+# Convert comma-separated input to tab-separated output:
+csvformat -T requests.csv
+
+# Read tab-separated input and write standard CSV:
+csvformat -t requests.tsv
+
+# Quote every field for a downstream importer:
+csvformat -U 1 requests.csv
