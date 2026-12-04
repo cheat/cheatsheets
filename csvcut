@@ -1,0 +1,12 @@
+---
+syntax: bash
+tags: [ csv, data ]
+---
+# List column names and their one-based positions:
+csvcut -n requests.csv
+
+# Select named columns in display order:
+csvcut -c status,id requests.csv
+
+# Keep every column except owner:
+csvcut -C owner requests.csv
