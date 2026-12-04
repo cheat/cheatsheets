@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ csv, data ]
+---
+# Export selected SQLite rows as CSV, including column names:
+sql2csv --db sqlite:///reports.db --query "SELECT id, owner FROM requests WHERE status = 'open' ORDER BY id"
+
+# Run a saved query against the same local database:
+sql2csv --db sqlite:///reports.db report.sql
