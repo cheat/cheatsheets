@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ pdf, documents ]
+---
+# Extract just the first page to standard output:
+pdftotext -f 1 -l 1 report.pdf -
+
+# Write text while retaining approximate column positions; image-only pages require separate OCR:
+pdftotext -layout report.pdf layout.txt
