@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ csv, data ]
+---
+# Preview the first two data rows as a table without changing the input:
+csvlook --max-rows 2 requests.csv
+
+# Keep zero-padded identifiers as text and show just the first two columns:
+csvlook -I --max-columns 2 requests.csv

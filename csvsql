@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ csv, data ]
+---
+# Preview the SQLite table definition csvkit infers from the input:
+csvsql --dialect sqlite requests.csv
+
+# Count requests by status without creating a persistent database:
+csvsql --query 'SELECT status, COUNT(*) AS total FROM requests GROUP BY status ORDER BY status' requests.csv

@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ csv, data ]
+---
+# Keep rows whose status matches open from start to finish:
+csvgrep -c status -r '^open$' requests.csv
+
+# Exclude closed rows while keeping the header:
+csvgrep -i -c status -r '^closed$' requests.csv

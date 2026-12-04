@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ csv, data ]
+---
+# Match requests to teams on a shared owner column; keep IDs as text:
+csvjoin -I -c owner requests.csv owners.csv
+
+# Keep requests even when the right-hand lookup lacks a match:
+csvjoin -I --left -c owner requests.csv owners.csv

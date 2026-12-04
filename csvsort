@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ csv, data ]
+---
+# Sort by a numeric duration, longest first (leave type inference enabled):
+csvsort -c days -r requests.csv
+
+# Group rows by owner, then sort within each owner by duration:
+csvsort -c owner,days requests.csv

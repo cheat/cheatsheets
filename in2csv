@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ csv, data ]
+---
+# List worksheet names before choosing one:
+in2csv -n report.xlsx
+
+# Export a named worksheet as CSV:
+in2csv --sheet Requests report.xlsx
