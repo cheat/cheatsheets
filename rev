@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ text ]
+---
+# Reverse the characters on each line independently:
+rev notes.txt
+
+# Extract the last slash-separated component on each line:
+rev paths.txt | cut -d / -f 1 | rev
