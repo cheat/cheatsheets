@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ xml ]
+---
+# Check that an XML document is well formed without accessing the network:
+xmllint --nonet --noout report.xml
+
+# Extract an attribute as plain text with XPath:
+xmllint --xpath 'string(/report/@date)' report.xml
