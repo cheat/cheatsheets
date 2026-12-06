@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ compression ]
+---
+# Compare decompressed contents of two xz files:
+xzcmp first.xz second.xz
+
+# Compare silently and print a message for identical contents:
+xzcmp -s first.xz second.xz && echo identical
