@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ compression ]
+---
+# Find matching lines inside a bzip2 file:
+bzgrep 'overdue' notes.txt.bz2
+
+# Include decompressed line numbers in the results:
+bzgrep -n 'overdue' notes.txt.bz2

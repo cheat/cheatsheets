@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ compression ]
+---
+# Read a compressed report on standard output:
+xzcat notes.txt.xz
+
+# Limit the preview to the first five lines:
+xzcat notes.txt.xz | head -n 5

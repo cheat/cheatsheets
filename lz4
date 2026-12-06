@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ compression ]
+---
+# Compress a report to an explicitly named LZ4 frame:
+lz4 -q notes.txt report.lz4
+
+# Test frame integrity without writing a decompressed file:
+lz4 -t report.lz4
