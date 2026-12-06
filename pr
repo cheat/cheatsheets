@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ text ]
+---
+# Paginate a report with a custom heading:
+pr -h 'Weekly report' notes.txt
+
+# Print two columns without page headers or footers:
+pr -2 -t notes.txt
