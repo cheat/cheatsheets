@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ osx ]
+---
+# Show image dimensions on macOS:
+sips -g pixelWidth -g pixelHeight sample.png
+
+# Write a thumbnail with the longer dimension limited to 64 pixels:
+sips -Z 64 sample.png --out thumb.png
