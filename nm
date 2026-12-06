@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ development ]
+---
+# List external symbols in an object file:
+nm -g sample.o
+
+# Show unresolved symbols used by an object file:
+nm -u sample.o
