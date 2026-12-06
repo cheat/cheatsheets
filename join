@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ text ]
+---
+# Print records with matching first fields from two files sorted by that field:
+LC_ALL=C join left.txt right.txt
+
+# Also include unmatched rows from the left input:
+LC_ALL=C join -a 1 left.txt right.txt

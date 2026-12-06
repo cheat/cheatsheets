@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ text ]
+---
+# Align whitespace-separated fields for display:
+column -t records.txt
+
+# Align colon-separated fields for display:
+column -t -s ':' records.colon

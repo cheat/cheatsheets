@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ text ]
+---
+# Keep only the first eight character columns:
+colrm 9 < fixed.txt
+
+# Remove columns three through five, counting from one:
+colrm 3 5 < fixed.txt
