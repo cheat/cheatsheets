@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ files ]
+---
+# Print the POSIX CRC checksum and byte count:
+cksum notes.txt
+
+# Checksum standard input without including a filename in the output:
+cksum < notes.txt
