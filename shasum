@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ files ]
+---
+# Compute a SHA-256 digest:
+shasum -a 256 notes.txt
+
+# Check a previously saved SHA-256 manifest:
+shasum -a 256 -c SHA256SUMS

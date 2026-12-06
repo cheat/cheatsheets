@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ files ]
+---
+# Check a property list for syntax errors on macOS:
+plutil -lint settings.plist
+
+# Print a human-readable representation for inspection:
+plutil -p settings.plist

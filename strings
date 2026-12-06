@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ files ]
+---
+# Print runs of printable characters from an entire file:
+strings -a sample.bin
+
+# Show only runs at least eight characters long:
+strings -a -n 8 sample.bin
