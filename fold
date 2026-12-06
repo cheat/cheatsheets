@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ text ]
+---
+# Wrap long lines at 40 columns:
+fold -w 40 notes.txt
+
+# Prefer breaks at spaces within 40 columns:
+fold -s -w 40 notes.txt

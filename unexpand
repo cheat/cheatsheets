@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ text ]
+---
+# Replace leading runs of spaces with tabs at default tab stops:
+unexpand indented.txt
+
+# Also convert eligible spaces after the first nonblank character:
+unexpand -a indented.txt

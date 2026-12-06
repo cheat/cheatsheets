@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ text ]
+---
+# Expand tab stops every four columns:
+expand -t 4 table.tsv
+
+# Use eight-column tab stops when aligning terminal output:
+expand -t 8 table.tsv
