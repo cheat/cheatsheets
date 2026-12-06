@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ shell ]
+---
+# Resolve an existing file to its absolute path:
+realpath notes.txt
+
+# Resolve a symlink and its parent directories to the target path:
+realpath latest.txt
