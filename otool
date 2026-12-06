@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ development ]
+---
+# Identify the Mach-O header fields on macOS:
+otool -hv sample.o
+
+# Inspect segment and section load commands:
+otool -l sample.o
