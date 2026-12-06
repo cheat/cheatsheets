@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ compression ]
+---
+# Read a bzip2 stream without replacing the compressed file:
+bzcat notes.txt.bz2
+
+# Concatenate decompressed chunks in order:
+bzcat part1.bz2 part2.bz2 > combined.txt
