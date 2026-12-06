@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ archives ]
+---
+# Print member names and comments in editable zipnote format:
+zipnote reports.zip
+
+# Save a comment template for later editing:
+zipnote reports.zip > comments.txt

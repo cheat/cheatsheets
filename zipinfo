@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ archives ]
+---
+# List archive member names without extracting files:
+zipinfo -1 reports.zip
+
+# Show a long listing with sizes and compression methods:
+zipinfo -l reports.zip

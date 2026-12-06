@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ archives ]
+---
+# Search compressed text members for a phrase:
+zipgrep 'overdue' reports.zip
+
+# Restrict the search to text members; quote the wildcard for the archive tool:
+zipgrep 'overdue' reports.zip '*.txt'
