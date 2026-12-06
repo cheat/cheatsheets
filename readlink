@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ shell ]
+---
+# Display the target stored in a symbolic link:
+readlink latest.txt
+
+# Test for a symlink before reading its target:
+test -L latest.txt && readlink latest.txt
