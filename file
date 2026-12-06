@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ archives ]
+---
+# Identify a file by its contents:
+file reports.zip
+
+# Print just the MIME type for use in a script:
+file -b --mime-type reports.zip
