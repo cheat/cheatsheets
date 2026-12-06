@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ development ]
+---
+# Create a static archive containing two object files:
+ar rcs libsample.a sample.o other.o
+
+# List the archive's members in order:
+ar t libsample.a

@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ development ]
+---
+# List the architectures present in a Mach-O file:
+lipo -archs sample.o
+
+# Describe whether the input is thin or universal:
+lipo -info sample.o

@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ development ]
+---
+# Summarize the sizes of a compiled object's sections:
+size sample.o
+
+# Compare two compiled object files:
+size sample.o other.o
