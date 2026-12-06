@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ files ]
+---
+# Display hexadecimal bytes alongside printable characters:
+hexdump -C sample.bin
+
+# Inspect 16 bytes starting at byte offset 4:
+hexdump -C -s 4 -n 16 sample.bin
