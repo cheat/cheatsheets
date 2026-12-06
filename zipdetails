@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ archives ]
+---
+# Inspect the ZIP headers and offsets without extracting members:
+zipdetails reports.zip
+
+# Include a hex dump of each field alongside its interpretation:
+zipdetails -v reports.zip
