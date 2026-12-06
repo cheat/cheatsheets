@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ osx ]
+---
+# Inspect document metadata on macOS:
+textutil -info notes.txt
+
+# Convert plain text to RTF on standard output:
+textutil -convert rtf -stdout notes.txt > notes.rtf
