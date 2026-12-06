@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ xml ]
+---
+# Apply a local stylesheet without network access:
+xsltproc --nonet report.xsl report.xml
+
+# Write the transformed output to a file:
+xsltproc --nonet -o report-out.txt report.xsl report.xml

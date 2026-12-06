@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ xml ]
+---
+# Create an empty XML catalog on standard output:
+xmlcatalog --create > catalog.xml
+
+# Add a URI mapping to a local catalog in place:
+xmlcatalog --noout --add uri urn:example:report report.xml catalog.xml
