@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ shell ]
+---
+# Print the maximum filename component length for the current filesystem:
+getconf NAME_MAX .
+
+# Print the system limit on argument and environment bytes for a new process:
+getconf ARG_MAX
