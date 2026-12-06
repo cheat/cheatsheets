@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ shell ]
+---
+# Print the final path component:
+basename reports/weekly/summary.tsv
+
+# Remove a known suffix from the final component:
+basename reports/weekly/summary.tsv .tsv

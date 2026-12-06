@@ -1,0 +1,9 @@
+---
+syntax: bash
+tags: [ shell ]
+---
+# Print the directory portion of a path without accessing the file:
+dirname reports/weekly/summary.tsv
+
+# Find the directory containing a script path held in a variable:
+script='reports/weekly report.sh'; dirname "$script"
