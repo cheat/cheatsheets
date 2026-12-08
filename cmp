@@ -18,3 +18,6 @@ cmp -n 200 <path/to/file_1> <path/to/file_2>
 
 # To compare two files with no output - only exit status:
 cmp --quiet <path/to/file_1> <path/to/file_2>
+
+# To ignore different-length headers when comparing two files (skip counts are bytes):
+cmp old.bin new.bin 3 5
