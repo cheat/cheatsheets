@@ -41,3 +41,6 @@ tar -J ... -> tar -Ipixz ...
 
 # To append a new file to an old tar archive:
 tar -rf <archive.tar> <new-file-to-append>
+
+# To print one member of an uncompressed tar archive without creating files:
+tar -xOf reports.tar report.tsv
