@@ -16,3 +16,6 @@ sort <file> | uniq -uc
 
 # To count only duplicated lines:
 sort <file> | uniq -dc
+
+# To collapse adjacent repeats while preserving the original sequence of transitions:
+uniq states.txt
