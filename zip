@@ -12,3 +12,6 @@ zip -FF splitZipfile.zip --out joined.zip
 
 # To list, test and extract zip archives, see unzip:
 cheat unzip
+
+# To add a single member to an existing ZIP and verify its contents:
+zip -q reports.zip notes.txt && unzip -p reports.zip notes.txt

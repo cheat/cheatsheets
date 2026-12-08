@@ -12,3 +12,6 @@ unzip -tq <archive>
 
 # To list files and directories an archive:
 unzip -l <archive>
+
+# To stream one named archive member to standard output:
+unzip -p reports.zip report.tsv
