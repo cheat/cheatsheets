@@ -20,3 +20,6 @@ echo "1. /usr/bin\n2. /bin" | tr -cs " /[:alpha:]\n" "+"
 
 # To remove all NULLs:
 tr < file-with-nulls -d '\000' > file-without-nulls
+
+# To remove carriage returns from a simple CRLF text export:
+tr -d '\r' < windows.txt
