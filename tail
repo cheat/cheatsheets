@@ -12,3 +12,6 @@ tail -c <number> <file>
 
 # To show the last 10 lines of <file> and to wait for <file> to grow:
 tail -f <file>
+
+# To print the file starting at byte five (byte positions start at one):
+tail -c +5 packet.txt
