@@ -24,3 +24,6 @@ diff <(command1) <(command2)
 
 # To generate a patch file from two files:
 diff -Naur <file-1> <file-2> > <patch-file>
+
+# To compare directory trees briefly, excluding generated log files:
+diff -qr -x '*.log' before after

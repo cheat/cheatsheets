@@ -1,0 +1,6 @@
+---
+syntax: bash
+---
+
+# To show only differing lines side by side within a 50-column display:
+sdiff -s -w 50 old.txt new.txt

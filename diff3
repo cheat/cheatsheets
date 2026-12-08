@@ -1,0 +1,6 @@
+---
+syntax: bash
+---
+
+# To compare two independently edited copies against their common ancestor (the middle file):
+diff3 mine.txt base.txt theirs.txt
