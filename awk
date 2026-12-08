@@ -15,3 +15,6 @@ printf "george jetson\nolive oyl\nbeetle bailey" | awk '$2=="bailey"{print $0}'
 #
 # To execute commands only on matching rows using regex
 printf "george jetson\nolive oyl\nbeetle bailey" | awk '/ley$/{print $0}'
+
+# To print the header and rows whose third tab-separated field exceeds seven:
+awk -F '\t' 'NR == 1 || $3 > 7' report.tsv

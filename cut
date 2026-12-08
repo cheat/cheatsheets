@@ -1,2 +1,5 @@
 # To cut out the third field of text or stdoutput that is delimited by a #:
 cut -d# -f3
+
+# To select the first and third fields of a tab-separated report:
+cut -f 1,3 report.tsv

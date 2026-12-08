@@ -15,3 +15,6 @@ sort <inputFile> -o <outputFile>
 
 # Sort by default uses /var/tmp to store temp files but size of /var/tmp directory is limited. In order to sort huge use a directory with adequate size:
 sort -T <tempDirectory> <file>
+
+# To sort tab-separated data rows by the third field numerically, largest first:
+tail -n +2 report.tsv | sort -k3,3nr

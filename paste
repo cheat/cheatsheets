@@ -12,3 +12,6 @@ sed = <file> | paste -s -d '\t\n' - -
 
 # To create a colon-separated list of directories named bin, suitable for use in the PATH environment variable:
 find / -name bin -type d | paste -s -d : -
+
+# To pair two one-column files line by line using a comma (fields must contain no commas):
+paste -d ',' ids.txt teams.txt
