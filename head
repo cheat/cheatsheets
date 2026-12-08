@@ -6,3 +6,6 @@ head -n <number> <file>
 
 # To show the first <number> bytes of <file>:
 head -c <number> <file>
+
+# To read only the first line of a tab-separated export to inspect its column names:
+head -n 1 report.tsv

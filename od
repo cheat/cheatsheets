@@ -9,3 +9,6 @@ od -t x2 <binary-file>
 
 # To dump a file in hexadecimal format, with hexadecimal offsets and a space between each byte:
 od -A x -t x1 <binary-file>
+
+# To print four bytes in hex after skipping the first two bytes, omitting addresses:
+od -An -j 2 -N 4 -t x1 sample.bin

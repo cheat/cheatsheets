@@ -16,3 +16,6 @@ ls | wc -l
 # To if you ever use `wc` in a shell script and need to compare the output with an int you can
 # clean the output (wc returns extra characters around the integer) by using xargs:
 ls -l | wc -l | xargs
+
+# To count characters in the current locale without including a filename in the output:
+wc -m < utf8.txt
