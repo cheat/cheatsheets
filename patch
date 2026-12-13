@@ -4,10 +4,14 @@ patch <file> < <patch-file>
 # To reverse a patch:
 patch -R <file> < <patch-file>
 
-# To patch all files in a directory, adding any missing new files:
-# -p strips leading slashes
-$ cd dir
-$ patch -p1 -i <dir> <patch-file>
+# Check a Git-style patch without modifying files (GNU or BSD patch):
+patch --dry-run -d src -p1 < change.patch
 
-# To patch files in a directory, with one level (/) offset:
-patch -p1 -r <dir> < <patch-file>
+# Apply the patch in src, stripping the first path component (a/ or b/):
+patch -d src -p1 < change.patch
+
+# Reverse the same patch from the parent directory:
+patch -R -d src -p1 < change.patch
+
+# Apply a named patch file from inside the target directory in a subshell:
+(cd src && patch -p1 -i ../change.patch)
