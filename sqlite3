@@ -25,5 +25,14 @@ sqlite3 <database> "select * from 'os' where year='1991';"
 # To view records with fuzzy matching:
 sqlite3 <database> "select * from 'os' where year like '19%';"
 
-# To create a table named `cities` and import a csv into it:
-sqlite3 <database> ".import /path/to/city.csv cities"
+# Import a CSV with a header into a new cities table (the default separator is a pipe):
+sqlite3 cities.db ".import --csv city.csv cities"
+
+# Check the column names inferred from the header:
+sqlite3 cities.db "PRAGMA table_info(cities);"
+
+# Count imported rows without counting the header:
+sqlite3 cities.db "SELECT count(*) FROM cities;"
+
+# Export the table with column names and CSV quoting:
+sqlite3 -csv -header cities.db "SELECT * FROM cities;" > export.csv
