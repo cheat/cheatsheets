@@ -1,2 +1,16 @@
-# To convert file (iconv.src) from iso-8859-1 to utf-8 and save to /tmp/iconv.out
-iconv -f iso-8859-1 -t utf-8 iconv.src -o /tmp/iconv.out
+---
+syntax: bash
+tags: [ text ]
+---
+
+# Convert Latin-1 to UTF-8 with shell redirection for BSD and GNU iconv:
+iconv -f ISO-8859-1 -t UTF-8 latin1.txt > utf8.txt
+
+# Convert UTF-8 to Latin-1 (fails for unrepresentable characters):
+iconv -f UTF-8 -t ISO-8859-1 notes.txt > latin1.txt
+
+# Check a UTF-8 file for invalid byte sequences using the exit status:
+iconv -f UTF-8 -t UTF-8 notes.txt > /dev/null
+
+# List encodings available on this system:
+iconv -l
