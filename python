@@ -7,8 +7,20 @@ python -m SimpleHTTPServer
 # Python 3
 python -m http.server 8000
 
-# SMTP-Server for debugging, messages will be discarded, and printed on stdout.
+# To run a debugging SMTP server (smtpd was removed in Python 3.12):
 python -m smtpd -n -c DebuggingServer localhost:1025
 
 # Pretty print a json
 python -m json.tool foo.json
+
+# Validate a JSON file using the exit status:
+python3 -m json.tool sample.json > /dev/null
+
+# Sort JSON keys for a reproducible comparison:
+python3 -m json.tool --sort-keys sample.json
+
+# Format each JSON Lines record on one line (Python 3.9+):
+python3 -m json.tool --json-lines --compact rows.jsonl
+
+# Check Python syntax without running the script (writes bytecode to __pycache__):
+python3 -m py_compile sample.py
