@@ -1,0 +1,38 @@
+---
+tags: [ networking ]
+---
+# To query the A records for a name:
+dig <name>
+
+# To query a specific record type (MX, NS, TXT, AAAA, SOA, ...):
+dig <name> <type>
+
+# To print only the answer, one value per line:
+dig +short <name>
+
+# To show only the answer section:
+dig +noall +answer <name>
+
+# To query a specific nameserver:
+dig @<server> <name>
+
+# To query a nameserver on a non-standard port:
+dig @<server> -p <port> <name>
+
+# To do a reverse lookup for an IP address:
+dig -x <ip>
+
+# To trace the delegation path from the root servers:
+dig +trace <name>
+
+# To request DNSSEC records:
+dig +dnssec <name>
+
+# To force TCP instead of UDP:
+dig +tcp <name>
+
+# To attempt a zone transfer:
+dig @<server> <zone> AXFR
+
+# To look up names from a file (one per line):
+dig -f <file> +short
