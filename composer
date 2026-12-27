@@ -1,0 +1,21 @@
+---
+syntax: bash
+tags: [ php, development ]
+---
+# To validate composer.json and check that composer.lock is up to date:
+composer validate
+
+# To install the versions in composer.lock:
+composer install
+
+# To list direct dependencies:
+composer show --direct
+
+# To inspect an installed package:
+composer show <vendor/package>
+
+# To see why a package is installed:
+composer why <vendor/package>
+
+# To preview a package update without changing the project:
+composer update <vendor/package> --dry-run
