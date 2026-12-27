@@ -25,3 +25,21 @@ echo ${PIPESTATUS[0]}  # replace 0 with N
 
 # To create a lockfile:
 ( set -o noclobber; echo > my.lock ) || echo 'Failed to create lock file'
+
+# To expand variables in a here document:
+name=Alice
+cat <<EOF
+Hello, $name
+EOF
+
+# To keep the same text literal, quote the delimiter:
+cat <<'EOF'
+Hello, $name
+EOF
+
+# To use a fallback when a variable is unset or empty:
+printf '%s\n' "${nickname:-guest}"
+
+# To remove the shortest matching suffix:
+file=archive.tar.gz
+printf '%s\n' "${file%.*}"
