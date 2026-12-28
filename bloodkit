@@ -1,0 +1,11 @@
+# Package Blood code as a WebAssembly npm module with JS/TS bindings
+bloodkit build
+
+# Run ABI compatibility checks (fail on breaking changes)
+bloodkit abi-check
+
+# Full CI release validation (build + abi-check + tarball verify)
+bloodkit release-check
+
+# Install globally
+npm install -g @viktosou/bloodkit
