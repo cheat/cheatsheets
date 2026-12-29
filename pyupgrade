@@ -1,0 +1,15 @@
+---
+syntax: bash
+tags: [ python, development ]
+---
+# To modernize a file in place for Python 3.9 or newer:
+pyupgrade --py39-plus calc.py
+
+# To modernize multiple files for Python 3.10 or newer:
+pyupgrade --py310-plus calc.py tests/test_calc.py
+
+# To preserve percent-style string formatting:
+pyupgrade --py310-plus --keep-percent-format calc.py
+
+# To return success when rewriting files, for a local formatting script:
+pyupgrade --py310-plus --exit-zero-even-if-changed calc.py
