@@ -1,0 +1,15 @@
+---
+syntax: bash
+tags: [ python, packaging ]
+---
+# To inspect a wheel without installing it:
+wheel info dist/calc-1.0.0-py3-none-any.whl
+
+# To extract a wheel into a versioned directory under unpacked:
+wheel unpack --dest unpacked dist/calc-1.0.0-py3-none-any.whl
+
+# To rebuild a wheel into an existing directory and regenerate RECORD:
+wheel pack --dest-dir rebuilt unpacked/calc-1.0.0
+
+# To display the installed wheel version:
+wheel version
