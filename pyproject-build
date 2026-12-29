@@ -1,0 +1,15 @@
+---
+syntax: bash
+tags: [ python, packaging ]
+---
+# To build a source distribution and then build a wheel from it:
+pyproject-build
+
+# To build only a wheel from the working tree:
+pyproject-build --wheel
+
+# To place a source archive in a separate directory:
+pyproject-build --sdist --outdir archives
+
+# To use build dependencies already installed in the active environment:
+pyproject-build --no-isolation --wheel
