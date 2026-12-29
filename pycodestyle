@@ -1,0 +1,15 @@
+---
+syntax: bash
+tags: [ python, development ]
+---
+# To check the Python files in a directory:
+pycodestyle tests
+
+# To show the source and the relevant style guidance:
+pycodestyle --show-source --show-pep8 calc.py
+
+# To check only trailing whitespace and blank lines containing whitespace:
+pycodestyle --select=W291,W293 calc.py
+
+# To print violation counts without individual messages:
+pycodestyle -qq --statistics --count tests
