@@ -1,0 +1,18 @@
+---
+syntax: bash
+tags: [ python, testing ]
+---
+# To measure branch and line coverage while running pytest:
+coverage run --branch -m pytest
+
+# To list missing lines and hide fully covered files:
+coverage report --show-missing --skip-covered
+
+# To check a minimum total coverage percentage in CI:
+coverage report --fail-under=90
+
+# To write a browsable report to htmlcov/index.html:
+coverage html
+
+# To export results for a CI service:
+coverage xml -o coverage.xml

@@ -1,0 +1,18 @@
+---
+syntax: bash
+tags: [ python, testing ]
+---
+# To list all environments in a tox 4 project:
+tox list
+
+# To inspect the resolved settings for an environment:
+tox config -e unit
+
+# To run two environments in parallel:
+tox run-parallel -e unit,lint
+
+# To pass arguments to a command configured with {posargs}:
+tox run -e unit -- -x tests/test_calc.py
+
+# To recreate a stale environment before running it:
+tox run -r -e unit

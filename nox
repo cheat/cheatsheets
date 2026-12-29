@@ -1,0 +1,18 @@
+---
+syntax: bash
+tags: [ python, testing ]
+---
+# To list sessions defined in noxfile.py:
+nox --list
+
+# To run only the tests session:
+nox -s tests
+
+# To pass arguments to a session that forwards session.posargs:
+nox -s tests -- -x tests/test_calc.py
+
+# To reuse an existing session environment when available:
+nox -r -s tests
+
+# To stop after the first failed session:
+nox --stop-on-first-error
