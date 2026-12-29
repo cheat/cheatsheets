@@ -1,0 +1,18 @@
+---
+syntax: bash
+tags: [ python, development ]
+---
+# To check Python files under a directory:
+flake8 tests
+
+# To show the source line and a pointer under each violation:
+flake8 --show-source calc.py
+
+# To list unused imports and undefined names only:
+flake8 --select F401,F821 calc.py
+
+# To summarize violations by code and print the total:
+flake8 --statistics --count tests
+
+# To check a file using an 88-character line limit:
+flake8 --max-line-length 88 calc.py
