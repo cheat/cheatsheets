@@ -1,0 +1,18 @@
+---
+syntax: bash
+tags: [ python, development ]
+---
+# To check a typed module:
+mypy calc.py
+
+# To require annotations and enable the other strict checks:
+mypy --strict calc.py
+
+# To check the bodies of untyped functions:
+mypy --check-untyped-defs tests
+
+# To display error codes and the source lines involved:
+mypy --show-error-codes --pretty calc.py
+
+# To check compatibility with a target Python version:
+mypy --python-version 3.11 calc.py
