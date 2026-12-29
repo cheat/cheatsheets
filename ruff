@@ -1,0 +1,21 @@
+---
+syntax: bash
+tags: [ python, development ]
+---
+# To lint the current project:
+ruff check .
+
+# To explain a diagnostic code and its suggested fix:
+ruff rule F401
+
+# To preview fixes without writing changes:
+ruff check --diff calc.py
+
+# To apply safe fixes to one file:
+ruff check --fix calc.py
+
+# To check formatting without rewriting files:
+ruff format --check calc.py
+
+# To format a file in place:
+ruff format calc.py

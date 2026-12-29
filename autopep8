@@ -1,0 +1,15 @@
+---
+syntax: bash
+tags: [ python, development ]
+---
+# To print a formatted copy to standard output:
+autopep8 calc.py
+
+# To preview the changes as a unified diff:
+autopep8 --diff calc.py
+
+# To fix only trailing whitespace in place:
+autopep8 --in-place --select W291,W293 calc.py
+
+# To preview changes recursively with a custom line length:
+autopep8 --recursive --diff --max-line-length 88 tests
