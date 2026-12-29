@@ -1,0 +1,21 @@
+---
+syntax: bash
+tags: [ python, testing ]
+---
+# To list test IDs without running the tests:
+pytest --collect-only -q
+
+# To run one test by its ID:
+pytest tests/test_calc.py::test_double
+
+# To select tests using a name expression:
+pytest -k "double and not slow"
+
+# To stop at the first failure and show local variables:
+pytest -x --showlocals
+
+# To rerun failed tests first, then run the rest:
+pytest --failed-first
+
+# To show the ten slowest test phases:
+pytest --durations=10
