@@ -1,0 +1,15 @@
+---
+syntax: bash
+tags: [ python, development ]
+---
+# To preview import changes without editing a file:
+isort --diff calc.py
+
+# To check import order in CI using the Black profile:
+isort --profile black --check-only --diff calc.py
+
+# To sort imports in a directory using the Black profile:
+isort --profile black tests
+
+# To inspect configuration and its sources:
+isort --show-config calc.py
