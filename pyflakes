@@ -1,0 +1,15 @@
+---
+syntax: bash
+tags: [ python, development ]
+---
+# To check one Python file for problems such as undefined names:
+pyflakes calc.py
+
+# To check several paths in one invocation:
+pyflakes calc.py tests
+
+# To check a directory recursively:
+pyflakes tests
+
+# To check a Python snippet from standard input:
+printf "print(1 + 2)\n" | pyflakes
