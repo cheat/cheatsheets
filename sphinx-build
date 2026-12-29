@@ -1,0 +1,18 @@
+---
+syntax: bash
+tags: [ python, documentation ]
+---
+# To build HTML from a Sphinx source directory:
+sphinx-build -b html docs _build/html
+
+# To flag unresolved references and fail the build on warnings:
+sphinx-build -W -n docs _build/html
+
+# To discard the cached environment and rewrite every page:
+sphinx-build -E -a docs _build/html
+
+# To check the documentation without rendering pages:
+sphinx-build -b dummy docs _build/check
+
+# To build a plain-text version:
+sphinx-build -b text docs _build/text

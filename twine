@@ -1,0 +1,15 @@
+---
+syntax: bash
+tags: [ python, packaging ]
+---
+# To check the rendering of a distribution’s long description locally:
+twine check dist/*
+
+# To treat rendering warnings as errors in CI:
+twine check --strict dist/*
+
+# To check only the source archive:
+twine check dist/*.tar.gz
+
+# To report the installed versions of Twine and its dependencies:
+twine --version

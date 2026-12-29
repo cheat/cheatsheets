@@ -1,0 +1,15 @@
+---
+syntax: bash
+tags: [ python, packaging ]
+---
+# To resolve requirements.in into a pinned requirements.txt:
+pip-compile requirements.in
+
+# To preview a dependency update without writing the output:
+pip-compile --dry-run --upgrade requirements.in
+
+# To refresh a single package and any dependencies that must change:
+pip-compile --upgrade-package six requirements.in
+
+# To generate a separate lock file with hashes:
+pip-compile --generate-hashes --output-file locked.txt requirements.in
