@@ -2,12 +2,12 @@
 virtualenv /path/to/project/env_name
 
 # To create a new environment and inherit already installed Python libraries:
-virtualenv --system-site-package /path/to/project/env_name
+virtualenv --system-site-packages /path/to/project/env_name
 
 # To create a new environment with a given Python interpreter:
-virtualenv /path/to/project/env_name -p /usr/bin/python/3.4
+virtualenv -p python3 /path/to/project/env_name
 
-# To activate an environnment:
+# To activate an environment:
 source /path/to/project/env_name/bin/activate
 
 # To quit an environment:
@@ -21,15 +21,15 @@ export WORKON_HOME=~/.virtualenvs
 mkdir -p $WORKON_HOME
 source ~/.local/bin/virtualenvwrapper.sh
 
-# To create a new environmment (with virtualenvwrapper)
+# To create a new environment (with virtualenvwrapper)
 mkvirtualenv env_name
-# new environmment is stored in ~/.virtualenvs
+# new environment is stored in ~/.virtualenvs
 
-# To activate environmment (with virtualenvwrapper)
+# To activate environment (with virtualenvwrapper)
 workon env_name
 
-# To quit environmment (with virtualenvwrapper)
+# To quit environment (with virtualenvwrapper)
 deactivate
 
-# To delete environmment (with virtualenvwrapper)
+# To delete environment (with virtualenvwrapper)
 rmvirtualenv env_name
