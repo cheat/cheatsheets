@@ -18,6 +18,12 @@ gh issue create
 # Create pull request from a feature branch (start an interactive CLI):
 gh pr create
 
+# Show checks for the pull request associated with the current branch:
+gh pr checks
+
+# Show logs for failed steps in a GitHub Actions run (replace 12345 with the run ID):
+gh run view 12345 --log-failed
+
 # Create a public gist and open web browser to it:
 gh gist create hello.py -d "my Hello-World program in Python" -w -p
 
